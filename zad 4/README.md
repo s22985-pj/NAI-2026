@@ -28,14 +28,21 @@ Oba zbiory: licencja CC BY 4.0, zgodnie ze stronami UCI.
 
 ## Uruchomienie
 
-Wymagany Python 3.10+. Z katalogu repozytorium, PowerShell:
+Sprawdzone na **Pythonie 3.10**. Użyj jawnie `py -3.10`, ponieważ samo
+`py -3` może wskazywać inną wersję zainstalowanego Pythona.
+Z katalogu repozytorium, PowerShell:
 
 ```powershell
 cd "zad 4"
-py -3 -m venv .venv
+py -3.10 -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 .venv\Scripts\python.exe main.py
 ```
+
+Jeśli pojawi się błąd NumPy `_multiarray_umath`, sprawdź wersję:
+`.venv\Scripts\python.exe --version`. To środowisko i zainstalowane pakiety
+muszą używać tej samej wersji Pythona. Dla tej konfiguracji ponów powyższe
+polecenia z `py -3.10`. W edytorze wybierz interpreter `zad 4/.venv/Scripts/python.exe`.
 
 Wyniki wypisywane są w konsoli, wykresy zapisywane w `wyniki/`.
 Aby dodatkowo otworzyć zwykłe okna wykresów Matplotlib:

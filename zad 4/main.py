@@ -1,7 +1,7 @@
 """Zadanie 4: klasyfikacja danych Abalone i Raisin drzewem decyzyjnym i SVM.
 
 Autorzy: Jakub Kleemann, Piotr Treder.
-Środowisko: Python 3.10+, pip install -r requirements.txt.
+Środowisko: Python 3.10, pip install -r requirements.txt.
 Uruchomienie: python main.py; python main.py --pokaz otwiera też wykresy.
 Dane: https://archive.ics.uci.edu/dataset/1/abalone
       https://archive.ics.uci.edu/dataset/850/raisin
