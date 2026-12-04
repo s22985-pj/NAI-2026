@@ -1,0 +1,97 @@
+Wywołanie: python main.py
+
+=== ABALONE ===
+Klasy: {'F': 1307, 'I': 1342, 'M': 1528}
+Trening: 3132, test: 1045, cechy: 7
+Kolejność cech: Length, Diameter, Height, Whole_weight, Shucked_weight, Viscera_weight, Shell_weight
+Model                              Train     Acc    Prec  Recall      F1
+Drzewo gini, depth=3               0.539   0.524   0.363   0.508   0.420
+Drzewo gini, depth=6               0.596   0.539   0.536   0.530   0.511
+Drzewo entropy, depth=3            0.550   0.519   0.457   0.508   0.442
+Drzewo entropy, depth=6            0.584   0.539   0.543   0.531   0.487
+SVM linear C=0.1                   0.547   0.534   0.366   0.520   0.428
+SVM linear C=10                    0.549   0.534   0.365   0.520   0.428
+SVM rbf C=1 gamma=0.1              0.559   0.547   0.583   0.537   0.494
+SVM rbf C=10 gamma=0.1             0.575   0.544   0.549   0.537   0.506
+SVM rbf C=1 gamma=1                0.610   0.562   0.562   0.559   0.544
+SVM poly C=1 degree=2              0.436   0.440   0.608   0.415   0.336
+SVM poly C=1 degree=3              0.517   0.516   0.594   0.496   0.433
+
+Raport klas: Drzewo gini, depth=6
+              precision    recall  f1-score   support
+
+           F       0.45      0.20      0.28       327
+           I       0.69      0.71      0.70       336
+           M       0.47      0.67      0.55       382
+
+    accuracy                           0.54      1045
+   macro avg       0.54      0.53      0.51      1045
+weighted avg       0.53      0.54      0.51      1045
+
+
+Raport klas: SVM rbf C=1 gamma=0.1
+              precision    recall  f1-score   support
+
+           F       0.64      0.13      0.22       327
+           I       0.64      0.79      0.71       336
+           M       0.47      0.69      0.56       382
+
+    accuracy                           0.55      1045
+   macro avg       0.58      0.54      0.49      1045
+weighted avg       0.58      0.55      0.50      1045
+
+Przykładowe wywołania predict — pierwsze 3 rekordy TESTOWE:
+X = [0.655, 0.455, 0.17, 1.2895, 0.587, 0.3165, 0.3415]
+Przykład 1: prawdziwa=F, drzewo=M, SVM=M
+X = [0.72, 0.55, 0.205, 2.125, 1.1455, 0.4425, 0.511]
+Przykład 2: prawdziwa=M, drzewo=M, SVM=M
+X = [0.75, 0.57, 0.21, 2.236, 1.109, 0.5195, 0.545]
+Przykład 3: prawdziwa=F, drzewo=M, SVM=M
+
+=== RAISIN ===
+Klasy: {'Besni': 450, 'Kecimen': 450}
+Trening: 675, test: 225, cechy: 7
+Kolejność cech: Area, MajorAxisLength, MinorAxisLength, Eccentricity, ConvexArea, Extent, Perimeter
+Model                              Train     Acc    Prec  Recall      F1
+Drzewo gini, depth=3               0.881   0.867   0.868   0.867   0.867
+Drzewo gini, depth=6               0.930   0.818   0.823   0.818   0.817
+Drzewo entropy, depth=3            0.874   0.871   0.871   0.871   0.871
+Drzewo entropy, depth=6            0.902   0.840   0.842   0.840   0.840
+SVM linear C=0.1                   0.871   0.862   0.864   0.862   0.862
+SVM linear C=10                    0.868   0.884   0.886   0.885   0.884
+SVM rbf C=1 gamma=0.1              0.874   0.867   0.872   0.867   0.866
+SVM rbf C=10 gamma=0.1             0.876   0.867   0.872   0.867   0.866
+SVM rbf C=1 gamma=1                0.883   0.862   0.864   0.862   0.862
+SVM poly C=1 degree=2              0.658   0.644   0.728   0.646   0.610
+SVM poly C=1 degree=3              0.839   0.831   0.831   0.831   0.831
+
+Raport klas: Drzewo gini, depth=6
+              precision    recall  f1-score   support
+
+       Besni       0.87      0.75      0.81       113
+     Kecimen       0.78      0.88      0.83       112
+
+    accuracy                           0.82       225
+   macro avg       0.82      0.82      0.82       225
+weighted avg       0.82      0.82      0.82       225
+
+
+Raport klas: SVM rbf C=1 gamma=0.1
+              precision    recall  f1-score   support
+
+       Besni       0.92      0.81      0.86       113
+     Kecimen       0.83      0.93      0.87       112
+
+    accuracy                           0.87       225
+   macro avg       0.87      0.87      0.87       225
+weighted avg       0.87      0.87      0.87       225
+
+Przykładowe wywołania predict — pierwsze 3 rekordy TESTOWE:
+X = [58570.0, 355.3995375, 214.5674661, 0.797184383, 60494.0, 0.657557931, 962.708]
+Przykład 1: prawdziwa=Kecimen, drzewo=Kecimen, SVM=Kecimen
+X = [119336.0, 563.5463265, 275.3557685, 0.872500913, 125523.0, 0.668155987, 1469.764]
+Przykład 2: prawdziwa=Besni, drzewo=Besni, SVM=Besni
+X = [112808.0, 542.5047797, 267.2018778, 0.870293382, 116961.0, 0.743155287, 1390.4]
+Przykład 3: prawdziwa=Besni, drzewo=Besni, SVM=Besni
+
+Zapisano wykresy w katalogu wyniki.
